@@ -3,6 +3,7 @@ import "@/app/globals.css"
 import { Mona_Sans as FontSans } from "next/font/google"
 import type { Metadata, Viewport } from "next"
 import { siteConfig } from "@/config/site"
+import { ThemeProvider } from "@/components/theme-provider"
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -63,8 +64,17 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={`${fontSans.variable} bg-background font-sans text-foreground antialiased`}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${fontSans.variable} bg-background font-sans text-foreground antialiased`}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   )
 }

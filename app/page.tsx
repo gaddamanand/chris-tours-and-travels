@@ -21,6 +21,7 @@ import {
 } from "lucide-react"
 import LeadCaptureForm from "@/components/lead-capture-form"
 import VisitingCardActions from "@/components/visiting-card-actions"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 const companyName = "Chris Travel & Tours Co. Ltd"
 const directorName = "Baby Mathew"
@@ -98,27 +99,27 @@ export default function Home() {
       <div className="sun-glow pointer-events-none absolute inset-0 -z-10" />
 
       <header className="fixed inset-x-0 top-0 z-50">
-        <div className="mx-auto mt-4 flex w-[min(1160px,94%)] items-center justify-between rounded-full border border-white/60 bg-white/75 px-5 py-3 shadow-[0_14px_34px_-22px_rgba(8,36,48,0.72)] backdrop-blur-xl">
+        <div className="mx-auto mt-4 flex w-[min(1160px,94%)] items-center justify-between rounded-full border border-border bg-card/75 px-5 py-3 shadow-[0_14px_34px_-22px_rgba(8,36,48,0.72)] backdrop-blur-xl">
           <Link href="/" className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-foreground/85">
-            <span className="inline-flex size-8 items-center justify-center overflow-hidden rounded-full border border-primary/25 bg-white">
+            <span className="inline-flex size-8 items-center justify-center overflow-hidden rounded-full border border-primary/25 bg-card">
               <Image src="/logo.webp" alt={`${companyName} logo`} width={22} height={22} />
             </span>
             {companyName}
           </Link>
-          <nav className="hidden items-center gap-6 text-sm font-medium text-foreground/70 md:flex">
-            <a href="#destinations" className="transition hover:text-foreground">
-              Destinations
-            </a>
-            <a href="#specialties" className="transition hover:text-foreground">
-              Specialties
-            </a>
-            <a href="#packages" className="transition hover:text-foreground">
-              Packages
-            </a>
-            <a href="#contact" className="transition hover:text-foreground">
-              Contact
-            </a>
-          </nav>
+          <div className="flex items-center gap-4">
+            <nav className="hidden items-center gap-6 text-sm font-medium text-muted-foreground md:flex">
+              <a href="#destinations" className="transition hover:text-foreground">
+                Destinations
+              </a>
+              <a href="#specialties" className="transition hover:text-foreground">
+                Specialties
+              </a>
+              <a href="#contact" className="transition hover:text-foreground">
+                Contact
+              </a>
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -183,18 +184,18 @@ export default function Home() {
       </section>
 
       <section className="mx-auto w-[min(1160px,94%)] pb-4">
-        <div className="grid gap-3 rounded-3xl border border-foreground/10 bg-white/70 p-4 backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 rounded-3xl border border-border bg-card/70 p-4 backdrop-blur-xl sm:grid-cols-2 lg:grid-cols-4">
           {[
             { icon: Plane, text: "Flight Booking" },
             { icon: BedDouble, text: "Hotel Booking" },
             { icon: ShipWheel, text: "Island Transfers" },
             { icon: Shield, text: "Visa + Support" },
           ].map((item, index) => (
-            <article key={item.text} className="reveal-up flex items-center gap-3 rounded-2xl bg-white/80 p-4" style={{ animationDelay: `${index * 90}ms` }}>
-              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/12 text-primary">
+            <article key={item.text} className="reveal-up flex items-center gap-3 rounded-2xl bg-card p-4" style={{ animationDelay: `${index * 90}ms` }}>
+              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <item.icon className="size-5" />
               </span>
-              <p className="text-sm font-semibold text-foreground/85">{item.text}</p>
+              <p className="text-sm font-semibold text-foreground">{item.text}</p>
             </article>
           ))}
         </div>
@@ -211,17 +212,17 @@ export default function Home() {
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {destinations.map((city, index) => (
-            <article key={city.name} className="reveal-up rounded-[1.55rem] border border-foreground/10 bg-white/82 p-5" style={{ animationDelay: `${index * 80}ms` }}>
+            <article key={city.name} className="reveal-up rounded-[1.55rem] border border-border bg-card p-5" style={{ animationDelay: `${index * 80}ms` }}>
               <div className="mb-4 flex items-center justify-between">
-                <span className="inline-flex size-9 items-center justify-center rounded-full bg-primary/12 text-primary">
+                <span className="inline-flex size-9 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <MapPinned className="size-4.5" />
                 </span>
-                <span className="rounded-full border border-foreground/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground/60">
+                <span className="rounded-full border border-border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   {city.days}
                 </span>
               </div>
               <h3 className="text-2xl font-semibold tracking-tight">{city.name}</h3>
-              <p className="mt-2 text-sm text-foreground/72">{city.vibe}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{city.vibe}</p>
               <a href="#contact" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
                 Plan this stop
                 <ArrowUpRight className="size-4" />
@@ -232,25 +233,25 @@ export default function Home() {
       </section>
 
       <section className="mx-auto grid w-[min(1160px,94%)] gap-5 pt-20 lg:grid-cols-[1.08fr_0.92fr]">
-        <article className="reveal-up rounded-[2rem] border border-foreground/10 bg-white/82 p-7 sm:p-9">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/58">About Us</p>
+        <article className="reveal-up rounded-[2rem] border border-border bg-card p-7 sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">About Us</p>
           <h3 className="mt-3 font-display text-4xl tracking-tight text-balance">From dream boards to confirmed routes.</h3>
-          <p className="mt-5 text-sm leading-relaxed text-foreground/74">
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
             Welcome to Chris Travel and Tours, your premier gateway to unforgettable global adventures. Specializing in bespoke holiday packages,
             we craft seamless travel experiences tailored to your unique desires. From the vibrant streets of Thailand to the serene landscapes
             of Uganda and the architectural wonders of Dubai, our expert team handles every detail including flight bookings, visa processing,
             and luxury hotel reservations.
           </p>
-          <p className="mt-4 text-sm leading-relaxed text-foreground/74">
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             With decades of industry expertise, we prioritize your safety, comfort, and satisfaction. Whether you seek a family getaway,
             romantic escape, or cultural expedition, we bridge dreams and reality with professional, reliable, personalized service.
           </p>
         </article>
 
-        <article className="reveal-up rounded-[2rem] border border-foreground/10 bg-foreground p-7 text-background sm:p-9">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-background/70">Quick Contact</p>
+        <article className="reveal-up rounded-[2rem] border border-primary bg-primary p-7 text-primary-foreground sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-foreground/70">Quick Contact</p>
           <div className="mt-6 space-y-3 text-sm">
-            <a href={`tel:${contactPhone}`} className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3 hover:bg-white/10">
+            <a href={`tel:${contactPhone}`} className="flex items-center gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 p-3 hover:bg-primary-foreground/20">
               <PhoneCall className="size-4 text-secondary" />
               {contactPhone}
             </a>
@@ -258,20 +259,20 @@ export default function Home() {
               href={`https://wa.me/${whatsappThailand.replace(/\D/g, "")}`}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3 hover:bg-white/10"
+              className="flex items-center gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 p-3 hover:bg-primary-foreground/20"
             >
               <MessageCircle className="size-4 text-secondary" />
               {whatsappThailand}
             </a>
-            <a href={`mailto:${companyEmail}`} className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3 hover:bg-white/10">
+            <a href={`mailto:${companyEmail}`} className="flex items-center gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 p-3 hover:bg-primary-foreground/20">
               <Mail className="size-4 text-secondary" />
               {companyEmail}
             </a>
-            <a href={visitCardUrl} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/5 p-3 hover:bg-white/10 break-all">
+            <a href={visitCardUrl} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 p-3 hover:bg-primary-foreground/20 break-all">
               <Globe className="size-4 text-secondary" />
               {visitCardUrl}
             </a>
-            <a href={mapsUrl} target="_blank" rel="noreferrer" className="flex items-start gap-3 rounded-xl border border-white/15 bg-white/5 p-3 hover:bg-white/10">
+            <a href={mapsUrl} target="_blank" rel="noreferrer" className="flex items-start gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 p-3 hover:bg-primary-foreground/20">
               <MapPin className="mt-0.5 size-4 text-secondary" />
               <span>{companyAddress}</span>
             </a>
@@ -282,17 +283,17 @@ export default function Home() {
       <section id="specialties" className="mx-auto w-[min(1160px,94%)] pt-20">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/60">Our Specialties</p>
-            <h2 className="mt-2 font-display text-4xl tracking-tight sm:text-5xl">Operational coverage from flights to beaches.</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-black">Our Specialties</p>
+            <h2 className="mt-2 font-display text-4xl tracking-tight sm:text-5xl text-black">Operational coverage from flights to beaches.</h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-foreground/70">Every listed service is available as a standalone booking or bundled program.</p>
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {specialties.map((item, index) => (
-            <article key={item} className="reveal-up rounded-2xl border border-foreground/10 bg-white/82 p-4" style={{ animationDelay: `${index * 45}ms` }}>
+            <article key={item} className="reveal-up rounded-2xl border border-border bg-card p-4" style={{ animationDelay: `${index * 45}ms` }}>
               <div className="flex items-start justify-between gap-2">
-                <p className="text-sm font-semibold leading-snug text-foreground/84">{item}</p>
+                <p className="text-sm font-semibold leading-snug text-foreground">{item}</p>
                 <Sparkles className="mt-0.5 size-4 shrink-0 text-secondary" />
               </div>
               <a href={`mailto:${companyEmail}?subject=${encodeURIComponent(`Enquiry: ${item}`)}`} className="mt-4 inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-primary hover:underline">
@@ -306,8 +307,8 @@ export default function Home() {
 
       <section id="gallery" className="mx-auto w-[min(1160px,94%)] pt-20">
         <div className="mb-8 flex items-end justify-between gap-4">
-          <h2 className="font-display text-4xl tracking-tight sm:text-5xl">Travel Gallery</h2>
-          <span className="hidden items-center gap-1 rounded-full border border-foreground/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-foreground/60 sm:inline-flex">
+          <h2 className="font-display text-4xl tracking-tight sm:text-5xl text-black">Travel Gallery</h2>
+          <span className="hidden items-center gap-1 rounded-full border border-foreground/20 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-black sm:inline-flex">
             <Star className="size-3.5 fill-current" />
             Destination moments
           </span>
@@ -318,7 +319,7 @@ export default function Home() {
             <figure key={item} className="photo-tile reveal-up relative h-60 overflow-hidden rounded-[1.45rem]" style={{ animationDelay: `${index * 70}ms` }}>
               <Image src="/placeholder.jpg" alt={item} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent" />
-              <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/88 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-foreground">
+              <figcaption className="absolute bottom-3 left-3 rounded-full bg-white/88 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-black">
                 {item}
               </figcaption>
             </figure>
@@ -328,10 +329,10 @@ export default function Home() {
 
 
       <section id="contact" className="mx-auto grid w-[min(1160px,94%)] gap-5 pt-20 lg:grid-cols-[0.9fr_1.1fr]">
-        <article className="reveal-up rounded-[2rem] border border-foreground/10 bg-white/82 p-7 sm:p-9">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/58">Travel Brief</p>
+        <article className="reveal-up rounded-[2rem] border border-border bg-card p-7 sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Travel Brief</p>
           <h3 className="mt-3 font-display text-4xl tracking-tight text-balance">Tell us your dates and travel style.</h3>
-          <div className="mt-6 space-y-3 text-sm text-foreground/73">
+          <div className="mt-6 space-y-3 text-sm text-muted-foreground">
             <p className="flex items-center gap-2">
               <CalendarRange className="size-4 text-secondary" />
               First itinerary draft within 24 hours
@@ -346,12 +347,12 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-7 overflow-hidden rounded-2xl border border-foreground/10 bg-white/88 p-4">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-foreground/60">Scan QR Code to go to Visiting Card</p>
+          <div className="mt-7 overflow-hidden rounded-2xl border border-border bg-card/88 p-4">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Scan QR Code to go to Visiting Card</p>
             <div className="grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center">
-              <Image src="/visit-card-qr.svg" alt="Visiting card QR code" width={140} height={140} className="h-36 w-36 rounded-xl border border-foreground/10 bg-white p-2" />
+              <Image src="/visit-card-qr.svg" alt="Visiting card QR code" width={140} height={140} className="h-36 w-36 rounded-xl border border-border bg-card p-2" />
               <div className="space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-foreground/60">New URL</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">New URL</p>
                 <a href={visitCardUrl} target="_blank" rel="noreferrer" className="break-all text-sm font-semibold text-primary hover:underline">
                   {visitCardUrl}
                 </a>
@@ -361,8 +362,8 @@ export default function Home() {
           </div>
         </article>
 
-        <article className="reveal-up rounded-[2rem] border border-foreground/10 bg-foreground p-7 text-background sm:p-9">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-background/70">Enquire now</p>
+        <article className="reveal-up rounded-[2rem] border border-secondary bg-secondary p-7 text-secondary-foreground sm:p-9">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-secondary-foreground/70">Enquire now</p>
           <h3 className="mt-3 font-display text-4xl tracking-tight text-balance">Send your request and we will map your trip.</h3>
           <div className="mt-6">
             <LeadCaptureForm />
@@ -370,7 +371,7 @@ export default function Home() {
         </article>
       </section>
 
-      <footer className="mx-auto flex w-[min(1160px,94%)] flex-col items-start justify-between gap-3 pt-12 text-xs uppercase tracking-[0.16em] text-foreground/55 sm:flex-row sm:items-center">
+      <footer className="mx-auto flex w-[min(1160px,94%)] flex-col items-start justify-between gap-3 pt-12 text-xs uppercase tracking-[0.16em] text-muted-foreground sm:flex-row sm:items-center">
         <p>{companyName}</p>
         <p className="flex items-center gap-2">
           <span className="inline-flex size-1.5 rounded-full bg-secondary animate-pulse" />
